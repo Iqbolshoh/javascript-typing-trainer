@@ -1,0 +1,187 @@
+/* ==========================================================================
+   vkeyboardhand.css
+   Styles of the interactive touch-typing widget: SVG keyboard + SVG hands
+   ========================================================================== */
+.vk-hand{--vk-accent:#79bbff;--vk-finger-lp:#ff9f43;--vk-finger-lr:#f368e0;--vk-finger-lm:#17c0eb;--vk-finger-li:#1dd1a1;--vk-finger-ri:#0abde3;--vk-finger-rm:#a29bfe;--vk-finger-rr:#fd79a8;--vk-finger-rp:#fdcb6e;--vk-finger-th:#6c5ce7;position:relative;width:100%;max-width:685px;height:363px;margin:0 auto 120px;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;}
+.vk-hand *{box-sizing:border-box;}
+
+/* ------------------------- Keyboard ------------------------- */
+.vk-keyboard > svg{display:block;width:100%;height:auto;direction:ltr;background:none;overflow:visible;}
+
+/* Base styles (the SVG's own classes, so it renders without page CSS too) */
+.vk-keyboard > svg.standard-kb .st0{fill:none;stroke:#777;stroke-width:0.5;stroke-miterlimit:10;}
+.vk-keyboard > svg.standard-kb .st1{opacity:0;font-family:ArialMT,Arial,Helvetica,"sans-serif";font-size:15px;}
+.vk-keyboard > svg.standard-kb .st2{opacity:1;fill:#777;}
+.vk-keyboard > svg.standard-kb .b{font-size:26px;}
+.vk-keyboard > svg.standard-kb .b2{font-size:24px;}
+.vk-keyboard > svg.standard-kb .s{font-size:12px;}
+.vk-keyboard > svg.standard-kb text{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;opacity:0;pointer-events:none;}
+.vk-hand .vk-keyboard > svg.standard-kb text.active{fill:#fff;}
+
+/* Key interaction */
+.vk-keyboard > svg.standard-kb path.vk-clickable{cursor:pointer;transition:fill 0.18s ease,stroke 0.18s ease,filter 0.18s ease;}
+.vk-keyboard > svg.standard-kb path.vk-clickable:hover{stroke-width:2px;filter:brightness(1.05);}
+
+/* Finger colours (keys coloured by finger when showFingerColors is on) */
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="lp"]{fill:var(--vk-finger-lp);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="lr"]{fill:var(--vk-finger-lr);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="lm"]{fill:var(--vk-finger-lm);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="li"]{fill:var(--vk-finger-li);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="ri"]{fill:var(--vk-finger-ri);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="rm"]{fill:var(--vk-finger-rm);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="rr"]{fill:var(--vk-finger-rr);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="rp"]{fill:var(--vk-finger-rp);}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger="th"]{fill:var(--vk-finger-th);}
+
+/* ------------------------- Hand layer ------------------------- */
+.vk-hand-layer{position:absolute;pointer-events:none;height:363px;top:-10px;left:0;opacity:0.8;transform:translate(55px) scale(1.55);}
+.vk-hand-layer > svg{display:block;height:100%;width:auto;}
+.vk-hand-layer g{transition:opacity 0.35s ease,transform 0.35s ease;}
+.vk-hand-layer g.vk-show{opacity:1;}
+
+/* ------------------------- Finger label ------------------------- */
+.vk-finger-label{position:absolute;left:50%;bottom:-8px;transform:translate(-50%,100%);display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(20,24,33,0.82);color:#fff;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.25s ease,transform 0.25s ease;box-shadow:0 6px 18px rgba(0,0,0,0.25);}
+.vk-finger-label.vk-visible{opacity:1;transform:translate(-50%,100%) translateY(-4px);}
+.vk-finger-dot{width:10px;height:10px;border-radius:50%;background:var(--vk-accent);flex:none;}
+
+/* ------------------------- Themes ------------------------- */
+
+/* Bone theme (default): matches how standard-kb renders in keyboard+hand.html */
+.vk-theme-bone .vk-keyboard > svg.standard-kb .st0{fill:none;stroke:#777;stroke-width:0.5;stroke-miterlimit:10;}
+.vk-theme-bone .vk-keyboard > svg.standard-kb .b{font-size:26px;}
+.vk-theme-bone .vk-keyboard > svg.standard-kb .b2{font-size:24px;}
+.vk-theme-bone .vk-keyboard > svg.standard-kb .s{font-size:12px;}
+
+/* Dark theme */
+.vk-theme-dark{--vk-accent:#6aa9ff;}
+.vk-theme-dark .vk-keyboard > svg.standard-kb .st0{fill:#272822;stroke:#858585;}
+.vk-theme-dark .vk-keyboard > svg.standard-kb .st2{fill:#d7ff12;}
+.vk-theme-dark .vk-keyboard > svg.standard-kb text.active{fill:#272822;}
+
+/* Robot / kingfish / milk themes (work with the theme-* styles inside hand.svg) */
+.vk-theme-robot .vk-keyboard > svg.standard-kb .st0{fill:#b1b7ce;stroke:#1f2430;}
+.vk-theme-kingfish .vk-keyboard > svg.standard-kb .st0{fill:#b5bac3;stroke:#00060c;}
+.vk-theme-milk .vk-keyboard > svg.standard-kb .st0{fill:#f9f8f4;stroke:#4a4949;}
+
+/* Rainbow theme (default): see colorful.md for the palette; keys are coloured by finger zone, cool on the left, warm on the right */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb .st0{fill:#fafbfc;      /* .key default light grey-white */stroke:#bfc8d4;    /* .key border colour */stroke-width:1;}
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb .st2{fill:#26303c;      /* --ink dark ink */}
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb text.active{fill:#fff;         /* .key-pressed white text */}
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="lp"]{fill:#fff0f6;stroke:#d6a0b9;}
+
+/* Left little finger: pink */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="lr"]{fill:#f7efff;stroke:#c6a4df;}
+
+/* Left ring finger: purple */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="lm"]{fill:#eef4ff;stroke:#9fb4e3;}
+
+/* Left middle finger: blue-violet */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="li"]{fill:#eaf9f8;stroke:#83bec2;}
+
+/* Left index finger: cyan */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="ri"]{fill:#eef9f1;stroke:#8ac29c;}
+
+/* Right index finger: green */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="rm"]{fill:#fffbe8;stroke:#c2bb76;}
+
+/* Right middle finger: yellow-green */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="rr"]{fill:#fff4e8;stroke:#d9aa71;}
+
+/* Right ring finger: orange */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="rp"]{fill:#fff0ef;stroke:#d69a98;}
+
+/* Right little finger: red */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger="th"]{fill:#f2f4f7;stroke:#9fa8b5;}
+
+/* Thumb: grey-blue */
+
+/* Pressed: .key-pressed solid dark grey-blue + white text (overrides the rainbow, highest priority) */
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path.active,
+.vk-hand.vk-theme-colorful .vk-keyboard > svg.standard-kb path[data-finger].active{fill:#303a4a;stroke:#303a4a;}
+
+/* Pressed highlight / active finger colour (after the themes, so it beats the themes' .st0 specificity) */
+.vk-hand .vk-keyboard > svg.standard-kb path.active{fill:var(--vk-accent);stroke:#2f6fb3;stroke-width:1.5;}
+.vk-hand .vk-keyboard > svg.standard-kb path[data-finger].active{fill:var(--vk-accent);stroke:#1d4f91;}
+
+/* ------------------------- Responsive ------------------------- */
+@media screen and (max-width:479px){
+  .vk-hand{max-width:360px;height:195px;margin-bottom:100px;}
+  .vk-hand-layer{height:195px;top:0;left:-31px;transform:translate(55px) scale(1.55);}
+  .vk-finger-label{font-size:12px;padding:4px 10px;}
+}
+
+/* ------------------------- Accessibility ------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .vk-hand-layer g,.vk-finger-label,.vk-keyboard > svg.standard-kb path.vk-clickable{transition:none;}
+}
+
+/* ==========================================================================
+   TypingClub 100% Authentic Styling
+   ========================================================================== */
+.vk-hand {
+  max-width: 685px;
+  margin: 0 auto;
+}
+.vk-keyboard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+}
+.vk-keyboard > svg.standard-kb .st0 {
+  fill: #ffffff;
+  stroke: #cbd5e1;
+  stroke-width: 0.8px;
+}
+.vk-keyboard > svg.standard-kb .st2 {
+  fill: #475569;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+}
+.vk-keyboard > svg.standard-kb path.active {
+  fill: #1d72f1 !important;
+  stroke: #175fc9 !important;
+  stroke-width: 1.5px !important;
+  filter: drop-shadow(0 0 16px rgba(29, 114, 241, 0.75)) drop-shadow(0 2px 6px rgba(29, 114, 241, 0.35)) !important;
+}
+.vk-keyboard > svg.standard-kb [id^="letter-upper-"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+.vk-keyboard > svg.standard-kb text.active {
+  fill: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+/* TypingClub Hand line-art styles */
+.vk-hand-layer {
+  opacity: 0.95;
+}
+.vk-hand-layer .st1 {
+  fill: #ffffff !important;
+  opacity: 0.65 !important;
+}
+.vk-hand-layer .st2 {
+  stroke: #7c8ba1 !important;
+  stroke-width: 1.8px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  fill: none !important;
+}
+.vk-hand-layer .st5 {
+  stroke: #1d72f1 !important;
+  stroke-width: 3.2px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  fill: none !important;
+  filter: drop-shadow(0 0 4px rgba(29, 114, 241, 0.5)) !important;
+}
+.vk-hand-layer .st3 {
+  opacity: 0.3 !important;
+}
+.vk-hand-layer .st4 {
+  fill: #94a3b8 !important;
+}

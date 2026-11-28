@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#01113d">
+    <title>Typing trainer | IT House</title>
+    <meta name="description" content="Latin and Cyrillic ten-finger touch typing trainer.">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/vkeyboardhand.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/vkeyboardhand.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/svg-assets.js"></script>
+    <script defer src="js/core.js"></script>
+    <script defer src="js/typing.js"></script>
+</head>
+
+<body class="gm-full lp-body antialiased">
+    <header class="gm-full-bar">
+        <div class="gm-bar-left">
+            <a href="https://itfast.uz/games" class="gm-exit" data-i18n-title="exit">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <span data-i18n="exit">Chiqish</span>
+            </a>
+            <span class="gm-full-title">
+                <span id="gm-header-icon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></span>
+                <span id="gm-header-title"></span>
+            </span>
+        </div>
+        <div class="gm-bar-right">
+            <div class="gm-bar-seg" role="group" data-i18n-title="group_typing">
+                <button type="button" data-game-switch="latin" data-i18n="race_latin">Lotin</button>
+                <button type="button" data-game-switch="cyrillic" data-i18n="race_cyr">Kirill</button>
+            </div>
+            <div class="gm-bar-seg gm-bar-lang" role="group" aria-label="Language">
+                <button type="button" data-lang="uz" lang="uz">UZ</button>
+                <button type="button" data-lang="ru" lang="ru">RU</button>
+                <button type="button" data-lang="en" lang="en">EN</button>
+            </div>
+            <button type="button" id="gm-sound-toggle" class="gm-bar-btn" data-i18n-title="sound_toggle">
+                <span class="gm-sound-on"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></span>
+                <span class="gm-sound-off" style="display:none;"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg></span>
+            </button>
+            <button type="button" id="gm-fs-toggle" class="gm-bar-btn" data-i18n-title="fullscreen">
+                <span class="gm-fs-enter"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg></span>
+                <span class="gm-fs-exit" style="display:none;"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg></span>
+            </button>
+        </div>
+    </header>
+    <main class="gm-full-main">
+        <div id="gm-stage" class="gm-board" aria-live="polite">
+            <noscript><p style="padding:2.5rem 0;text-align:center;color:var(--lp-muted)">JavaScript</p></noscript>
+        </div>
+    </main>
+</body>
+</html>
