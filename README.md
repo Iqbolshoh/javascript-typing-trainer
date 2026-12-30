@@ -14,7 +14,7 @@ A ten-finger **touch typing trainer** for the browser, in two alphabets — **La
 
 - [Features](#-features)
 - [Screenshots](#-screenshots)
-- [Run it](#-run-it)
+- [Run it](#️-run-it)
 - [Addresses](#-addresses)
 - [Languages](#-languages)
 - [Structure](#-structure)
@@ -55,7 +55,7 @@ python3 -m http.server 8000
 # then open http://127.0.0.1:8000/
 ```
 
-It runs as is on GitHub Pages or any static host.
+It runs as is on GitHub Pages or any static host. The only external request is the optional Google Fonts stylesheet (Inter, JetBrains Mono, Plus Jakarta Sans).
 
 ## 🔗 Addresses
 
