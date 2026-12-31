@@ -98,8 +98,8 @@ Open `index.html` in a browser. It works straight from disk (`file://`).
 Or serve the folder with any static server:
 
 ```sh
-git clone https://github.com/Iqbolshoh/js-typing-trainer.git
-cd js-typing-trainer
+git clone https://github.com/Iqbolshoh/javascript-typing-trainer.git
+cd javascript-typing-trainer
 python3 -m http.server 8000
 # open http://127.0.0.1:8000/
 ```
