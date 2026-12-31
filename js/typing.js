@@ -30,15 +30,6 @@
                 ['zZ', 'xX', 'cC', 'vV', 'bB', 'nN', 'mM', ',<', '.>', '/?']
             ]
         },
-        uz: {
-            name: 'Ўзбек',
-            rows: [
-                ['ёЁ', '1!', '2"', '3№', '4;', '5%', '6:', '7?', '8*', '9(', '0)', 'ғҒ', 'ҳҲ'],
-                ['йЙ', 'цЦ', 'уУ', 'кК', 'еЕ', 'нН', 'гГ', 'шШ', 'ўЎ', 'зЗ', 'хХ', 'ъЪ', '\\/'],
-                ['фФ', 'қҚ', 'вВ', 'аА', 'пП', 'рР', 'оО', 'лЛ', 'дД', 'жЖ', 'эЭ'],
-                ['яЯ', 'чЧ', 'сС', 'мМ', 'иИ', 'тТ', 'ьЬ', 'бБ', 'юЮ', '.,']
-            ]
-        },
         ru: {
             name: 'ЙЦУКЕН',
             rows: [
@@ -99,26 +90,6 @@
             { kind: 'code', keys: '( ) { } =', text: 'let x = 10; if (x > 5) { console.log("katta"); } else { x = x + 1; }' },
             { kind: 'code', keys: 'Python', text: 'def salom(ism): return "Salom, " + ism for i in range(5): print(i * 2)' }
         ],
-        uz: [
-            { kind: 'keys', keys: 'а о', text: 'ааа ооо аоа оао аа оо ао оа аоао оаоа аа оо ааоо оо аа ао' },
-            { kind: 'keys', keys: 'в л', text: 'ввв ллл вав лол вол лов ава ола вало лава ал ов ла во вл лв' },
-            { kind: 'keys', keys: 'қ д', text: 'қққ ддд қақ дод дала қол ода дов қовоқ даво қад лақ қода олд' },
-            { kind: 'keys', keys: 'ф ж', text: 'ффф жжж фаф жож жало фал жала дафл жавоб ожа фалаж қожа жов' },
-            { kind: 'words', keys: 'ф қ в а о л д ж', text: 'дала олма лола ола давлат қовоқ жавоб водий дала олд лола ола' },
-            { kind: 'keys', keys: 'е и', text: 'еее иии лел вив дил ел иле дема илм вали деди ивир дилдор ила' },
-            { kind: 'keys', keys: 'к р', text: 'ккк ррр ака оро кор рок кала рад кирди дарвоза кўр раққос акл' },
-            { kind: 'keys', keys: 'п н', text: 'ппп ннн апа она нон пол пиёла нима пора нақд пул нур панжара' },
-            { kind: 'keys', keys: 'у г', text: 'ууу ггг ула гул ун гап угил гуруҳ улуғ гилос ура гурунг узоқ' },
-            { kind: 'keys', keys: 'т ь', text: 'ттт ььь ата тил тут тоғ тўрт тошкент тарих табиат тез тайёр' },
-            { kind: 'keys', keys: 'ш з', text: 'шшш ззз аша аза шаҳар заргар шоир зиё шамол заводи шифо зар' },
-            { kind: 'keys', keys: 'ў ҳ ғ', text: 'ўўў ҳҳҳ ғғғ ўқиш ҳаво ғалаба ўзбек ҳафта ғишт ўғил ҳунар тоғ' },
-            { kind: 'keys', keys: 'с м и т б ю', text: 'сув мен бир юз сабоқ мактаб бола юлдуз самолёт мева ватан бизнес' },
-            { kind: 'keys', keys: 'й ц я ч х э', text: 'йил чой ях хат эшик цирк яхши чиройли хабар эркин йўл ёз ёш' },
-            { kind: 'words', keys: 'IT', text: 'дастур компьютер сайт сервер база алгоритм функция массив интернет' },
-            { kind: 'caps', keys: 'Shift', text: 'Тошкент Самарқанд Бухоро Хива Андижон Фарғона Наманган Қарши Термиз' },
-            { kind: 'sentences', keys: '. ,', text: 'Мен дастурлашни ўрганаман. Ҳар куни янги нарса яратаман. Билим кучдир, меҳнат эса унинг калити.' },
-            { kind: 'sentences', keys: '', text: 'Самарқанд қадимий ва гўзал шаҳар. Талабалар замонавий касбларни ўрганади ва лойиҳалар яратади.' }
-        ],
         ru: [
             { kind: 'keys', keys: 'а о', text: 'ааа ооо аоа оао аа оо ао оа аоао оаоа аа оо ааоо оо аа ао' },
             { kind: 'keys', keys: 'в л', text: 'ввв ллл вав лол вол лов ава ола вало лава ал ов ла во вл лв' },
@@ -153,7 +124,7 @@
 
 
     // Lesson stages: index where each next stage begins.
-    var TYPING_STAGES = { latin: [5, 13, 17], uz: [5, 14, 16], ru: [5, 13, 15] };
+    var TYPING_STAGES = { latin: [5, 13, 17], ru: [5, 13, 15] };
 
     /* ───────────────────────────── Typing game ───────────────────────────── */
 
@@ -261,9 +232,21 @@
 
         // Text
         this.textBox = el('div', { class: 'gm-text', 'aria-live': 'off' });
+        // Spaces are drawn as no-break spaces (so the cursor box is visible on
+        // them), which leaves no line-break opportunity: keep each word in a
+        // nowrap group and allow a break right after every space instead, so a
+        // narrow screen wraps between words, never inside one.
+        var word = null;
         this.chars = this.state.text.map(function (ch) {
             var span = el('span', { class: 'gm-ch' + (ch === ' ' ? ' is-space' : ''), text: ch === ' ' ? ' ' : ch });
-            self.textBox.appendChild(span);
+            if (ch === ' ') {
+                word = null;
+                self.textBox.appendChild(span);
+                self.textBox.appendChild(document.createElement('wbr'));
+            } else {
+                if (!word) word = self.textBox.appendChild(el('span', { class: 'gm-word' }));
+                word.appendChild(span);
+            }
             return span;
         });
 
@@ -408,10 +391,38 @@
             n: ['т', 'Т'], m: ['ь', 'Ь'], comma: ['б', 'Б'], dot: ['ю', 'Ю'],
             tilda: ['ё', 'Ё']
         };
+        var svg = kb.keyboardSvg;
         Object.keys(map).forEach(function (k) {
-            var lowerEl = kb.keyboardSvg.querySelector('#letter-lower-' + k);
+            var lowerEl = svg.querySelector('#letter-lower-' + k);
             if (lowerEl) lowerEl.textContent = map[k][0];
         });
+        // Punctuation keys have no letter-lower-* label: they carry two symbols
+        // (unshifted below, shifted above). On ЙЦУКЕН these keys are letters, so
+        // the lower label becomes the letter and the upper one is cleared.
+        var symbolKeys = {
+            tilda: ['letter-tilda', 'letter-wavyline'],
+            'left-center-bracket': ['letter-left-center-bracket', 'letter-left-big-bracket'],
+            'right-center-bracket': ['letter-right-center-bracket', 'letter-right-big-bracket'],
+            semicolon: ['letter-semicolon', 'letter-colon'],
+            'single-quote': ['letter-single-quote', 'letter-double-quote'],
+            comma: ['letter-comma', 'letter-left-lower-bracket'],
+            dot: ['letter-dot', 'letter-right-lower-bracket']
+        };
+        Object.keys(symbolKeys).forEach(function (k) {
+            var lower = svg.querySelector('#' + symbolKeys[k][0]);
+            var upper = svg.querySelector('#' + symbolKeys[k][1]);
+            if (lower) {
+                lower.textContent = map[k][0];
+                lower.setAttribute('class', 'st1 b st2');
+                lower.setAttribute('dy', '-8');
+            }
+            if (upper) upper.textContent = '';
+        });
+        // The slash key types "." and Shift+slash types "," on ЙЦУКЕН.
+        var slash = svg.querySelector('#letter-slash');
+        var question = svg.querySelector('#letter-question-mark');
+        if (slash) slash.textContent = '.';
+        if (question) question.textContent = ',';
     };
 
 

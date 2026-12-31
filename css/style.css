@@ -138,6 +138,7 @@ body.gm-full { margin: 0; background: var(--lp-bg); display: flex; flex-directio
 .gm-stage.is-shake { animation: gm-shake .18s; }
 @keyframes gm-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 .gm-text { max-height: 9.6rem; overflow: hidden; font: 500 clamp(1.2rem, 1rem + .9vw, 1.7rem)/1.65 var(--gm-mono); letter-spacing: .01em; color: var(--lp-placeholder); word-break: break-word; }
+.gm-word { white-space: nowrap; }
 .gm-ch { border-radius: .2rem; transition: background .08s, color .08s; }
 .gm-ch.is-done { color: var(--lp-ink); }
 .gm-ch.is-err { color: var(--lp-danger); }
