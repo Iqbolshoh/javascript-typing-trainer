@@ -1,61 +1,118 @@
 # ⌨️ JS Typing Trainer
 
-A ten-finger **touch typing trainer** for the browser, in two alphabets — **Latin (QWERTY)** and **Cyrillic (Russian ЙЦУКЕН)**. The next key lights up on an on-screen keyboard and a pair of hands shows which finger presses it. Plain **HTML, CSS and JavaScript**: no build step, no framework, no server code.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square)
+![No build step](https://img.shields.io/badge/build-not_needed-lightgrey?style=flat-square)
+![Languages](https://img.shields.io/badge/UI-UZ%20%7C%20RU%20%7C%20EN-blue?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-<p align="left">
-  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-  <img src="https://img.shields.io/badge/Languages-UZ%20%7C%20RU%20%7C%20EN-blue.svg?style=for-the-badge" alt="UZ, RU, EN">
-  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
-</p>
+**JS Typing Trainer** teaches **ten-finger touch typing** in the browser, on two keyboards: **Latin (QWERTY)** and **Cyrillic (Russian ЙЦУКЕН)**. While you type, the next key lights up on an on-screen keyboard and a pair of drawn hands shows which finger should press it. Every lesson ends with your speed, accuracy, errors and time, plus up to three stars, and 85% accuracy unlocks the next lesson. It is plain **HTML, CSS and JavaScript**: no framework, no build step, no server code, and it even runs straight from disk.
 
-## 📚 Table of Contents
+▶️ **Play it live:** [itfast.uz/games/latin](https://itfast.uz/games/latin)
+
+![Latin lesson with keyboard and finger hints](./screenshots/lesson-typing.png)
+
+## 📑 Table of Contents
 
 - [Features](#-features)
 - [Screenshots](#-screenshots)
-- [Run it](#️-run-it)
+- [How to Use](#-how-to-use)
+- [Lessons and Scoring](#-lessons-and-scoring)
+- [Getting Started](#-getting-started)
 - [Addresses](#-addresses)
-- [Languages](#-languages)
-- [Structure](#-structure)
-- [Credits](#-credits)
+- [Project Structure](#-project-structure)
+- [Tech Stack](#-tech-stack)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
-- 🔤 **Two trainers** — **Latin**, 21 lessons: the home row, every letter key, words, capital letters, numbers, IT words, sentences and code (JavaScript, Python). **Cyrillic**, 16 lessons: the home row, every letter key, words, capital letters and sentences.
-- ⌨️ **On-screen keyboard and hands** — the next key glows and the right finger is drawn pressing it, with its name ("Left index finger").
-- 📊 **Real scoring** — speed (WPM), accuracy, errors and time for every lesson, up to three ⭐ stars.
-- 🔓 **Step-by-step progress** — 85% accuracy or more unlocks the next lesson.
-- 🌐 **Wrong-layout hint** — a Latin letter typed where a Cyrillic one is expected (or the other way round) tells you to switch the system layout.
-- 🗣 **Three interface languages** — Uzbek (default), Russian and English.
-- 🔒 **Private** — progress lives in the browser (`localStorage`), nothing is sent anywhere.
-- 🔊 Sound effects, fullscreen mode, Back/Forward navigation between lessons.
+- 🔤 **Two trainers**: **Latin** with 21 lessons (home row, every letter, words, capitals, numbers, IT words, sentences, JavaScript and Python code) and **Cyrillic** with 16 lessons (home row, every letter, words, capitals, sentences).
+- ⌨️ **On-screen keyboard**: the next key glows, and on the Cyrillic trainer every key is relabelled to ЙЦУКЕН (ё, х, ъ, ж, э, б, ю included).
+- ✋ **Finger hints**: drawn hands raise the finger that presses the next key, and a badge names it ("Left middle finger").
+- 📊 **Real scoring**: words per minute, accuracy, errors and time, with a goal per lesson and up to ⭐⭐⭐.
+- 🔓 **Step-by-step progress**: 85% accuracy or more unlocks the next lesson; lessons are grouped into four stages with progress bars.
+- 🌐 **Wrong-layout hint**: a Latin letter where a Cyrillic one is expected (or the other way round) tells you to switch the system keyboard layout.
+- 🗣 **Three interface languages**: Uzbek (default, new Latin alphabet), Russian and English.
+- 📱 **Works on phones**: a hidden text field brings up the phone keyboard, and the text wraps between words on narrow screens.
+- 🔒 **Private**: progress stays in the browser (`localStorage`); nothing is sent anywhere.
+- 🔊 **Extras**: key-click and error sounds (with a mute button), fullscreen mode, Back/Forward navigation between lessons.
+- ⚡ **Zero dependencies**: open `index.html` and start typing.
 
-## 👀 Screenshots
+## 📸 Screenshots
 
-| Lesson list | Lesson with keyboard and hands |
+All screenshots come from real lessons typed in the browser.
+
+| 🗂 Lesson list (Uzbek UI) | ⌨️ Latin lesson in progress |
 | :---: | :---: |
-| ![Lesson list](./screenshots/lessons.png) | ![Latin lesson](./screenshots/lesson.png) |
+| ![Lesson list](./screenshots/lessons.png) | ![Latin lesson](./screenshots/lesson-typing.png) |
+| 🔠 **Cyrillic lessons (Russian UI)** | 🌐 **Cyrillic lesson with the wrong-layout hint** |
+| ![Cyrillic lesson list](./screenshots/cyrillic-lessons.png) | ![Cyrillic lesson](./screenshots/cyrillic-layout-hint.png) |
+| 🏆 **Lesson complete (English UI)** | |
+| ![Result window](./screenshots/result.png) | |
 
-| Cyrillic lesson with the wrong-layout hint | Mobile |
+### 📱 Mobile (390 px)
+
+| Lesson list | Lesson |
 | :---: | :---: |
-| ![Cyrillic lesson](./screenshots/cyrillic.png) | <img src="./screenshots/mobile.png" alt="Mobile view" width="260"> |
+| <img src="./screenshots/mobile-lessons.png" alt="Mobile: lesson list" width="260"> | <img src="./screenshots/mobile-lesson.png" alt="Mobile: lesson" width="260"> |
 
-## 🛠️ Run it
+## 🕹 How to Use
 
-Open `index.html` in a browser — it works straight from disk (`file://`).
+1. 🔀 Pick a trainer with the **Latin / Cyrillic** switch in the top bar, and the interface language with **UZ / RU / EN**.
+2. 📋 Choose a lesson, or press **Continue** to open the next one.
+3. ⌨️ Switch your system keyboard to the matching layout (English US for Latin, Russian for Cyrillic).
+4. 👀 Type the text without looking at your hands: the next key glows and the raised finger shows which one to use.
+5. ❌ A wrong key marks the letter red and counts as an error; press the right key to move on.
+6. 🏁 At the end you see WPM, accuracy, errors, time and stars, with **Next lesson**, **Try again** and **Lesson list**.
+
+## 🎯 Lessons and Scoring
+
+| Rule | Value |
+| --- | --- |
+| Accuracy goal | 90% |
+| Speed goal | grows from 8 WPM (first lesson) to 30 WPM (last lesson) |
+| ⭐⭐⭐ | both goals reached |
+| ⭐⭐ | one goal reached |
+| ⭐ | accuracy at least 85% |
+| No stars | accuracy below 85%, the next lesson stays locked |
+
+WPM counts five typed characters as one word and is shown only after the first 3 seconds, so one quick key never reads as 120 WPM.
+
+| Stage | Latin | Cyrillic |
+| --- | --- | --- |
+| 1. Home row | lessons 1–5 | lessons 1–5 |
+| 2. All letters | lessons 6–13 | lessons 6–13 |
+| 3. Words, Shift and numbers | lessons 14–17 | lessons 14–15 |
+| 4. Sentences (and code) | lessons 18–21 | lesson 16 |
+
+The Latin lessons use Uzbek words that can be typed on a plain US QWERTY keyboard.
+
+## 🚀 Getting Started
+
+Open `index.html` in a browser. It works straight from disk (`file://`).
 
 Or serve the folder with any static server:
 
 ```sh
+git clone https://github.com/Iqbolshoh/js-typing-trainer.git
+cd js-typing-trainer
 python3 -m http.server 8000
-# then open http://127.0.0.1:8000/
+# open http://127.0.0.1:8000/
 ```
 
 It runs as is on GitHub Pages or any static host. The only external request is the optional Google Fonts stylesheet (Inter, JetBrains Mono, Plus Jakarta Sans).
+
+`i18n/*.json` are the source of the interface strings and `images/*.svg` the source of the keyboard and hand drawings. The bundles `js/i18n.js` and `js/svg-assets.js` are generated from them, so the page also works from `file://`, where `fetch()` is blocked:
+
+```sh
+python3 tools/build_i18n.py          # rebuild js/i18n.js after editing i18n/*.json
+python3 tools/build_svg.py           # rebuild js/svg-assets.js after editing images/*.svg
+python3 tools/build_i18n.py --check  # fail if the bundle is out of date (build_svg.py too)
+```
 
 ## 🔗 Addresses
 
@@ -68,57 +125,50 @@ It runs as is on GitHub Pages or any static host. The only external request is t
 
 The browser's Back and Forward buttons move between the lesson list and lessons.
 
-## 🗣 Languages
-
-The interface speaks Uzbek (default), Russian and English: the UZ / RU / EN switch in the top bar, remembered in `localStorage`, or `?lang=`. The Latin / Cyrillic switch next to it changes the trainer.
-
-`i18n/*.json` are the source of the strings. `js/i18n.js` is generated from them so the page also works from `file://` (where `fetch()` is blocked):
-
-```sh
-python3 tools/build_i18n.py          # rebuild js/i18n.js after editing i18n/*.json
-python3 tools/build_i18n.py --check  # fail if js/i18n.js is out of date
-```
-
-The same goes for the keyboard and hand pictures: `images/*.svg` are the source, `js/svg-assets.js` is generated by `python3 tools/build_svg.py` (also with `--check`).
-
-## 📂 Structure
+## 🗂 Project Structure
 
 ```
-screenshots/          pictures used in this README
-index.html            page: top bar (exit, title, Latin/Cyrillic, UZ/RU/EN, sound, fullscreen) + game stage
-css/style.css         base styles, colour tokens, buttons, top bar and the game's gm-* styles
-css/vkeyboardhand.css on-screen keyboard and hands
-js/core.js            shared helpers: t(), el(), storage, lucide icons, stars, sound effects,
-                      top bar controls, result window, "how to play", lesson board
-js/typing.js          the trainer: keyboard layouts, lessons, typing logic, scoring, start-up and routing
-js/vkeyboardhand.js   on-screen keyboard + hands widget
-js/i18n.js            generated from i18n/*.json
-js/svg-assets.js      generated from images/*.svg
-i18n/uz.json ru.json en.json   interface strings
-images/keyboard.svg, images/hand.svg   keyboard and hand drawings
-tools/build_i18n.py, tools/build_svg.py   bundle generators
+js-typing-trainer/
+├── index.html            # top bar (exit, title, Latin/Cyrillic, UZ/RU/EN, sound, fullscreen) + game stage
+├── css/
+│   ├── style.css         # colour tokens, buttons, top bar, lesson board, typing screen
+│   └── vkeyboardhand.css # on-screen keyboard and hands
+├── js/
+│   ├── core.js           # shared helpers: t(), el(), storage, icons, stars, sounds, modal, lesson board
+│   ├── typing.js         # layouts, lessons, typing logic, scoring, start-up and routing
+│   ├── vkeyboardhand.js  # on-screen keyboard + hands widget
+│   ├── i18n.js           # generated from i18n/*.json
+│   └── svg-assets.js     # generated from images/*.svg
+├── i18n/                 # uz.json, ru.json, en.json interface strings
+├── images/               # keyboard.svg, hand.svg
+├── tools/                # build_i18n.py, build_svg.py bundle generators
+└── screenshots/          # pictures used in this README
 ```
 
 Saved data (`localStorage`): `itf_games_typing_latin`, `itf_games_typing_ru` (unlocked lesson, stars, best results), `itf_games_last_level_<game>`, `itf_games_last_game`, `itf_games_sound_enabled`, `itf_games_lang`.
 
-## 🙏 Credits
+## 🛠 Tech Stack
 
-Part of IT House (itfast.uz) games — the original runs at https://itfast.uz/games.
+- 🧱 **HTML5**: one page with a top bar and a live game stage.
+- 🎨 **CSS3**: custom properties, flexbox and grid, responsive layout for desktop and phones.
+- ⚙️ **Vanilla JavaScript (ES6)**: no framework; Web Audio for sounds, the History API for routing, `localStorage` for progress.
+- 🖼 **SVG**: keyboard and hands based on [vkeyboardhand](https://github.com/ayuday/vkeyboardhand) (MIT), icons from [Lucide](https://lucide.dev) (ISC).
+- 🐍 **Python 3**: two small scripts that bundle the JSON strings and SVG drawings.
 
-The on-screen keyboard and hands are based on [vkeyboardhand](https://github.com/ayuday/vkeyboardhand) (MIT); its comments and messages are translated to English here. Icons are from [Lucide](https://lucide.dev) (ISC).
+Part of the IT House games at [itfast.uz/games](https://itfast.uz/games).
 
 ## 🤝 Contributing
 
-Ideas and fixes are welcome: new lessons, another keyboard layout, better statistics.
+Ideas and fixes are welcome: new lessons, another keyboard layout (for example Uzbek Cyrillic), better statistics.
 
-1. Fork the repository.
-2. Create a branch: `git checkout -b feature/my-idea`.
-3. After editing `i18n/*.json` or `images/*.svg`, rebuild the bundles (`python3 tools/build_i18n.py`, `python3 tools/build_svg.py`).
-4. Commit, push and open a pull request.
+1. 🍴 Fork the repository.
+2. 🌿 Create a branch: `git checkout -b feature/my-idea`.
+3. 🔧 After editing `i18n/*.json` or `images/*.svg`, rebuild the bundles (`python3 tools/build_i18n.py`, `python3 tools/build_svg.py`).
+4. 📬 Commit, push and open a pull request.
 
-## 📜 License
+## 📄 License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 ## 📬 Connect with Me
 
