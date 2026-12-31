@@ -128,7 +128,7 @@ The browser's Back and Forward buttons move between the lesson list and lessons.
 ## 🗂 Project Structure
 
 ```
-js-typing-trainer/
+javascript-typing-trainer/
 ├── index.html            # top bar (exit, title, Latin/Cyrillic, UZ/RU/EN, sound, fullscreen) + game stage
 ├── css/
 │   ├── style.css         # colour tokens, buttons, top bar, lesson board, typing screen
